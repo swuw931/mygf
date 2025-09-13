@@ -26,9 +26,6 @@
       width: 100%;
       box-shadow: 0 10px 25px rgba(0,0,0,0.15);
       padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
       z-index: 10;
       animation: fadeIn 1.2s ease forwards;
     }
@@ -37,20 +34,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .header {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
+      width: 100%;
     }
     .heart-emblem {
-      flex-shrink: 0;
-      width: 64px;
-      height: 64px;
+      float: left;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       background: linear-gradient(135deg, #B65656, #ff8b8b);
       display: flex;
       justify-content: center;
       align-items: center;
       animation: pulseSlow 3s ease-in-out infinite;
+      margin: 0 1rem 0.5rem 0;
     }
     .heart-emblem svg {
       width: 44px;
@@ -60,10 +56,15 @@
       margin: 0 0 0.75rem 0;
       line-height: 1.5;
       font-size: 15px;
+      text-align: left;
     }
-    @media (min-width: 641px){
-      .heart-emblem { width: 80px; height: 80px; }
-      .text p { font-size: 16px; }
+    @media (max-width: 480px){
+      .heart-emblem {
+        float: none;
+        display: flex;
+        margin: 0 auto 1rem auto;
+      }
+      .text p { text-align: center; }
     }
     .footer {
       display: flex;
@@ -71,6 +72,7 @@
       justify-content: center;
       gap: 0.75rem;
       padding-top: 0.5rem;
+      clear: both;
     }
     .footer .circle {
       width: 32px;
@@ -113,18 +115,19 @@
 <body>
   <div class="card" id="card">
     <div class="header">
-        <div class="heart-emblem">
+      <div class="heart-emblem">
         <svg viewBox="0 0 100 90" preserveAspectRatio="xMidYMid meet">
           <path d="M50 80 C20 60 0 40 10 20 C20 0 45 10 50 30 C55 10 80 0 90 20 C100 40 80 60 50 80 Z"
                 fill="#fff"
-                  transform="translate(0,2)" />
+                transform="translate(0,2)" />
         </svg>
-    </div>
+      </div>
       <div class="text">
         <p>Моя любимая девочка, сегодня исполняется год с того момента, как мы начали встречаться. Для меня это был самый важный и самый лучший год, потому что я провел его с тобой. С тобой я понял, что значит по-настоящему любить, заботиться, радоваться каждому сообщению, каждой встрече и каждому моменту рядом</p>
         <p>Я хочу чтобы мы всегда помнили, как всё начиналось, но при этом чтобы с каждым днём мы продолжали становиться с тобой ещё ближе</p>
-        <p>Я тебя очень сильно сильно сильно сильно сильно сильно люблю и знаю, что в будущем у нас всё будет гламург)😽❤️</p>
+        <p>Я тебя очень сильно сильно сильно сильно сильно сильно люблю и знаю, что в будущем у нас всё будет гламург😽❤️</p>
       </div>
+      <div style="clear: both;"></div>
     </div>
     <div class="footer">
       <div class="circle">
